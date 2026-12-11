@@ -260,17 +260,24 @@ Firmware, real-time systems, sensors and signal processing: hardware that intera
 </div>
 </article>
 
-<article class="project-item">
+<article class="project-item featured">
 <h3>Butter Bot</h3>
-<p class="project-meta">STM32 · ESP32S3 camera · I2C · UART · PWM · 3D printing · in progress, Fall 2026</p>
-<p>An autonomous mini forklift inspired by the Butter Robot from <em>Rick and Morty</em>. It uses a camera to find a stick of butter, slides its forks under a small pallet, lifts it, and delivers it to a red drop-off marker.</p>
-<p>An STM32 Nucleo-L4R5ZI-P runs the robot as an interrupt-driven state machine. It receives butter and marker positions from a XIAO ESP32S3 Sense camera over UART, reads heading from an LSM303AGR magnetometer over I2C, and drives two DC gearmotors and an SG92R servo with timer PWM. The 25-part 3D-printed body includes a parallel-link forklift that lifts the forks 30 mm while keeping them level.</p>
+<p class="project-meta">STM32L4 · XIAO ESP32S3 Sense · Swift-YOLO · I2C · UART · PWM · 3D printing · Stanford EE 186, Fall 2026 · with Dorian Duron</p>
+<p>An autonomous tracked robot inspired by the Butter Robot from <em>Rick and Morty</em>. It searches the table for a stick of butter with an AI camera, drives up to it, stops before touching it, and lifts it with two servo-driven arms.</p>
+<p>An STM32 Nucleo-L4R5ZI-P runs a 50 Hz timer-driven state machine (search, approach, stop, creep, lift). The camera head sends bounding boxes over UART at 921,600 baud, which the firmware turns into steering and speed. A VL53L1X time-of-flight sensor sets the stopping distance and an LSM303AGR accelerometer catches tip-overs, both over I2C. A DRV8833 drives the two tracks with timer PWM, and a geared servo raises the arms.</p>
+<p>The camera runs a butter detector we trained ourselves. I filmed butter from the robot's eye level, plus yellow look-alikes (tweezers, wire strippers, a screwdriver) and the empty scene, extracted 311 frames, and auto-labeled them in Roboflow. I trained a Swift-YOLO detector at 192×192 in Colab and quantized it to a 1.1 MB int8 TFLite model that runs on the ESP32S3. It reached 0.999 mAP@50 on held-out frames.</p>
 <div class="project-images">
-<button class="project-image-button" type="button" data-image="./images/butterbot1.jpg" data-caption="Butter Bot 3D model"><img src="./images/butterbot1.jpg" loading="lazy" alt="Butter Bot 3D model" /></button>
-<button class="project-image-button" type="button" data-image="./images/butterbot2.jpg" data-caption="Butter Bot forks raised"><img src="./images/butterbot2.jpg" loading="lazy" alt="Butter Bot forks raised" /></button>
-<button class="project-image-button" type="button" data-image="./images/butterbot3.jpg" data-caption="Butter Bot forklift detail"><img src="./images/butterbot3.jpg" loading="lazy" alt="Butter Bot forklift detail" /></button>
-<button class="project-image-button" type="button" data-image="./images/butterbot4.jpg" data-caption="Butter Bot exploded view"><img src="./images/butterbot4.jpg" loading="lazy" alt="Butter Bot exploded view" /></button>
+<button class="project-image-button photo" type="button" data-image="./images/butterbot_photo1.jpg" data-caption="Butter Bot, assembled"><img src="./images/butterbot_photo1.jpg" style="object-position:center 30%" loading="lazy" alt="Assembled Butter Bot with camera head, tracks and arms" /></button>
+<button class="project-image-button photo" type="button" data-image="./images/butterbot_photo2.jpg" data-caption="Butter Bot camera head and arms"><img src="./images/butterbot_photo2.jpg" style="object-position:center 35%" loading="lazy" alt="Front view of Butter Bot camera head" /></button>
+<button class="project-image-button" type="button" data-image="./images/butterbot_cad.jpg" data-caption="Butter Bot CAD model"><img src="./images/butterbot_cad.jpg" style="object-fit:contain;background:#fff" loading="lazy" alt="Butter Bot CAD model" /></button>
 </div>
+<figure class="wide-figure">
+<button class="project-image-button" type="button" data-image="./images/butterbot_training.jpg" data-caption="Training data for the butter detector">
+<img src="./images/butterbot_training.jpg" loading="lazy" alt="Training frames: butter on paper, and yellow look-alike objects" />
+</button>
+<figcaption>Training data: butter frames are labeled; look-alikes and the empty scene teach the model what isn't butter.</figcaption>
+</figure>
+<a class="project-link" href="https://github.com/elvisamaya/butterbot" target="_blank" rel="noreferrer"><i class="fa-brands fa-github"></i> View on GitHub</a>
 </article>
 
 <article class="project-item">
